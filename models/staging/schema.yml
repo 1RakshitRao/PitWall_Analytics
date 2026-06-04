@@ -1,0 +1,93 @@
+version: 2
+
+models:
+  - name: stg_laps
+    description: "Cleaned lap-by-lap timing data. One row per driver per lap."
+    columns:
+      - name: season
+        tests: [not_null]
+      - name: round_number
+        tests: [not_null]
+      - name: driver_code
+        tests: [not_null]
+      - name: lap_number
+        tests: [not_null]
+      - name: lap_time_s
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 600
+      - name: compound
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['SOFT', 'MEDIUM', 'HARD', 'INTERMEDIATE', 'WET', 'UNKNOWN', 'TEST_UNKNOWN', 'NAN', 'NONE']
+
+  - name: stg_pit_stops
+    description: "One row per pit stop per driver per race. Stop number derived from lap order."
+    columns:
+      - name: season
+        tests: [not_null]
+      - name: round_number
+        tests: [not_null]
+      - name: driver_code
+        tests: [not_null]
+      - name: stop_number
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 1
+              max_value: 6
+      - name: stint_out
+        tests: [not_null]
+
+  - name: stg_results
+    description: "One row per driver per race. Includes grid delta and classification flags."
+    columns:
+      - name: season
+        tests: [not_null]
+      - name: round_number
+        tests: [not_null]
+      - name: driver_id
+        tests: [not_null]
+      - name: finish_position
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 1
+                max_value: 22
+      - name: points
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 30
+
+  - name: stg_standings
+    description: "Driver and constructor standings after each round. Includes gap to leader."
+    columns:
+      - name: season
+        tests: [not_null]
+      - name: round_number
+        tests: [not_null]
+      - name: entity_id
+        tests: [not_null]
+      - name: championship_position
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 1
+                max_value: 30
+
+      - name: gap_to_leader
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 1500

@@ -1,0 +1,66 @@
+version: 2
+
+sources:
+  - name: f1_raw
+    database: pitwall-497803
+    schema: f1_raw
+    description: "Raw append-only tables landed from FastF1, Ergast, and OpenF1"
+
+    tables:
+      - name: raw_laps
+        description: "Lap-by-lap timing data from FastF1"
+        columns:
+          - name: season
+            tests: [not_null]
+          - name: round_number
+            tests: [not_null]
+          - name: driver
+            tests: [not_null]
+          - name: lap_number
+            tests: [not_null]
+          - name: lap_time_s
+            tests: [not_null]
+
+      - name: raw_pit_stops
+        description: "Pit stop events derived from FastF1 stint transitions"
+        columns:
+          - name: season
+            tests: [not_null]
+          - name: round_number
+            tests: [not_null]
+          - name: driver
+            tests: [not_null]
+          - name: lap_number
+            tests: [not_null]
+          - name: stint_in
+            tests: [not_null]
+
+      - name: raw_results
+        description: "Official race results from Jolpica/Ergast"
+        columns:
+          - name: season
+            tests: [not_null]
+          - name: round_number
+            tests: [not_null]
+          - name: driver_id
+            tests: [not_null]
+          - name: finish_position
+            tests: [not_null]
+          - name: points
+            tests: [not_null]
+
+      - name: raw_standings
+        description: "Driver and constructor championship standings from Jolpica/Ergast"
+        columns:
+          - name: season
+            tests: [not_null]
+          - name: round_number
+            tests: [not_null]
+          - name: standing_type
+            tests:
+              - accepted_values:
+                  values: ['driver', 'constructor']
+          - name: entity_id
+            tests: [not_null]
+          - name: points
+            tests: [not_null]

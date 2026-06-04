@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: mart_pit_efficiency
+    description: "Pit stop effectiveness via position delta vs constructor median. One row per pit stop."
+    columns:
+      - name: season
+        tests: [not_null]
+      - name: round_number
+        tests: [not_null]
+      - name: driver_code
+        tests: [not_null]
+      - name: stop_outcome
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['GAINED', 'NEUTRAL', 'LOST']
+
+  - name: mart_constructor_points
+    description: "Constructor championship trajectory. One row per constructor per round."
+    columns:
+      - name: season
+        tests: [not_null]
+      - name: round_number
+        tests: [not_null]
+      - name: constructor_id
+        tests: [not_null]
+      - name: cumulative_points
+        tests: [not_null]
+      - name: momentum_label
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['ACCELERATING', 'STABLE', 'DECELERATING']
+
+  - name: mart_driver_form
+    description: "Driver consistency and form metrics. One row per driver per round."
+    columns:
+      - name: season
+        tests: [not_null]
+      - name: round_number
+        tests: [not_null]
+      - name: driver_id
+        tests: [not_null]
+      - name: form_label
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['ELITE', 'STRONG', 'SOLID', 'MIDFIELD', 'STRUGGLING']

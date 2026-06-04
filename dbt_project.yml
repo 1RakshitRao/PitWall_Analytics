@@ -1,0 +1,24 @@
+name: 'f1_dashboard'
+version: '1.0.0'
+config-version: 2
+
+profile: 'f1_dashboard'
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+analysis-paths: ["analyses"]
+
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  f1_dashboard:
+    staging:
+      +materialized: view
+      +schema: f1_staging
+    intermediate:
+      +materialized: ephemeral
+    marts:
+      +materialized: table
+      +schema: f1_marts
